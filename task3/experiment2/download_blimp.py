@@ -11,8 +11,12 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-from configs.settings import BLIMP_DIR
-from part3.utils import sha256_file, write_json
+from task3.experiment1.settings import BLIMP_DIR
+
+from task3.experiment1.utils import (
+    sha256_file,
+    write_json,
+)
 
 # Revision when Part 3 was implemented.
 DEFAULT_REVISION = "3e56b06fcabca9b30822fc66435fca6b1aa40bb1"

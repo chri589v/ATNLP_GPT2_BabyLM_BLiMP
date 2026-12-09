@@ -12,8 +12,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from configs.settings import MILESTONES, TRAIN_EVERY, SMOKE_TEST, get_run_dir
-from part3.utils import blimp_result_dir, check_arguments
+from task3.experiment1.settings import (
+    MILESTONES,
+    TRAIN_EVERY,
+    SMOKE_TEST,
+    get_run_dir,
+)
+
+from task3.experiment1.utils import (
+    blimp_result_dir,
+    check_arguments,
+)
 
 # Linguistic terms for plotting
 CATEGORY_ORDER = [

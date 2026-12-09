@@ -10,13 +10,37 @@ from pathlib import Path
 
 import torch
 
-from part1.transformer import GPT2
-from configs.settings import IGNORE_INDEX, TOKENIZER_DIR, SMOKE_TEST, DEVICE, BLIMP_BATCH_SIZE, BLIMP_DIR
-from configs.settings import get_run_dir, model_settings
-from part3.data import load_tokenizer
-from part3.utils import load_checkpoint, choose_device, sha256_file, write_json
-from part3.utils import blimp_result_dir, check_arguments
-from part3.download_blimp import download
+from task1.transformer import GPT2
+
+from task3.experiment1.settings import (
+    IGNORE_INDEX,
+    TOKENIZER_DIR,
+    SMOKE_TEST,
+    DEVICE,
+    BLIMP_BATCH_SIZE,
+    BLIMP_DIR,
+)
+
+from task3.experiment1.settings import (
+    get_run_dir,
+    model_settings,
+)
+
+from task3.experiment1.data import load_tokenizer
+
+from task3.experiment1.utils import (
+    load_checkpoint,
+    choose_device,
+    sha256_file,
+    write_json,
+)
+
+from task3.experiment1.utils import (
+    blimp_result_dir,
+    check_arguments,
+)
+
+from task3.experiment2.download_blimp import download
 
 # These settings are used when running this file directly.
 EPOCH_TO_EVALUATE = 1

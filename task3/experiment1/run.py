@@ -4,14 +4,32 @@ Edit configs/settings.py, then run: python run.py
 The main function below shows the shared settings used for the pipeline.
 """
 
-from configs.settings import DEVICE, MILESTONES, SMOKE_TEST, TRAIN_EVERY, BLIMP_BATCH_SIZE, BLIMP_DIR
-from configs.settings import get_config, get_run_dir
-from part3.utils import blimp_result_dir, check_arguments
-from part3.download_blimp import download
-from part3.train import run_training
-from part3.evaluate_blimp import evaluate_checkpoint
-from part3.plot_results import plot_losses, plot_blimp
+from task3.experiment1.settings import (
+    DEVICE,
+    MILESTONES,
+    SMOKE_TEST,
+    TRAIN_EVERY,
+    BLIMP_BATCH_SIZE,
+    BLIMP_DIR,
+)
 
+from task3.experiment1.settings import get_config, get_run_dir
+
+from task3.experiment1.utils import (
+    blimp_result_dir,
+    check_arguments,
+)
+
+from task3.experiment2.download_blimp import download
+
+from task3.experiment1.train import run_training
+
+from task3.experiment2.evaluate_blimp import evaluate_checkpoint
+
+from task3.experiment1.plot_results import (
+    plot_losses,
+    plot_blimp,
+)
 
 def run_pipeline(config, run_dir, milestones, device_name="auto"):
     """Complete both experiments at each milestone, reusing finished stages.

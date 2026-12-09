@@ -4,8 +4,8 @@ Change the settings here, then run python run.py from the repository root.
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-TOKENIZER_DIR = PROJECT_ROOT / "tokenizer"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+TOKENIZER_DIR = PROJECT_ROOT / "task2"
 DATA_DIR = PROJECT_ROOT / "data"
 CACHE_DIR = DATA_DIR / "cache"
 OUTPUT_DIR = PROJECT_ROOT / "outputs"

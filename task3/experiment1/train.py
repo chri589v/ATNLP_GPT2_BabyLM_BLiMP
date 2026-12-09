@@ -11,12 +11,12 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from part1.transformer import GPT2
+from task1.transformer import GPT2
 from configs.settings import IGNORE_INDEX, PROJECT_ROOT, TOKENIZER_DIR, SMOKE_TEST, DEVICE
 from configs.settings import get_config, get_run_dir, model_settings
-from part3.data import prepare_data
-from part3.utils import append_csv, write_json, save_checkpoint, load_checkpoint
-from part3.utils import choose_device, capture_rng, restore_rng, sha256_file, check_arguments
+from task3.experiment1.data import prepare_data
+from task3.experiment1.utils import append_csv, write_json, save_checkpoint, load_checkpoint
+from task3.experiment1.utils import choose_device, capture_rng, restore_rng, sha256_file, check_arguments
 
 
 def token_nll(logits, targets):
@@ -203,7 +203,7 @@ def run_training(config, run_dir, device_name="auto"):
             "config": config, "model_state": model.state_dict(),
             "optimizer_state": optimizer.state_dict(), "rng_state": capture_rng(device),
             "shuffle_state": shuffle.get_state(), "data_signature": info,
-            "model_source_sha256": sha256_file(PROJECT_ROOT / "part1" / "transformer.py"),
+            "model_source_sha256": sha256_file(PROJECT_ROOT / "task1" / "transformer.py"),
             "device": str(device),
         }
         save_checkpoint(run_dir / "checkpoints" / f"epoch_{epoch:02d}.pt", saved)
