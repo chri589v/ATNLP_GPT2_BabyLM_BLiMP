@@ -2,29 +2,15 @@
 
 ## Assignment 2: Group Reimplementation Project
 
-Building an autoregressive language model in the GPT-style, pretrained on the BabyLM-Strict-Small dataset, and evaluated on the BLiMP benchmark.
+Building an autoregressive language model in the GPT-style, pretrained on the BabyLM-Strict-Small dataset, and evaluated using training/validtion loss, as well as on the BLiMP benchmark.
 
 ## Group 2
 
+| Member | Background |
 | --- | --- |
 | Carl-Emil Krarup Jensen | Mathematics-Economics (UCPH) |
 | Jianing Liu | IT and Cognition (UCPH) |
 | Christian Stausholm Nielsen | Social Data Science (UCPH) |
-
-# ATNLP Reproduction Project: GPT-2 on BabyLM
-
-Group project for *Advanced Topics in Natural Language Processing (2026/27)*.
-
-## Group 2
-
-| Member | Academic background |
-| --- | --- |
-| Christian Stausholm Nielsen | [Add background] |
-| Jianing Liu | [Add background] |
-| Carl-Emil Krarup Jensen | Mathematics-Economics |
-
-We implement a GPT-2-style language model from scratch, pretrain it on the BabyLM Strict-Small dataset (10M words), and evaluate it using training/validation loss and the BLiMP benchmark.
-
 
 ## Repository Structure
 
