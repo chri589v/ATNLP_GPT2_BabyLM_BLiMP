@@ -124,7 +124,7 @@ def read_pairs(data_dir, pairs_per_subtask=None):
     """Load the official JSONL files, optionally selecting a diagnostic sample."""
     files = sorted(Path(data_dir).glob("*.jsonl"))
     if not files:
-        raise FileNotFoundError("No BLiMP JSONL files found. Run download_blimp.py first.")
+        raise FileNotFoundError("No BLiMP JSONL files found. Run python -m task3.experiment2.download_blimp first.")
     pairs = []
     for path in files:
         with path.open(encoding="utf-8") as stream:
