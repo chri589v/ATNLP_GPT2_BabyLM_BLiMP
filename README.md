@@ -3,9 +3,15 @@
 # ATNLP Reproduction Project: GPT-2 on BabyLM
 
 Group project for *Advanced Topics in Natural Language Processing (2026/27)*.
+## Group 2
 
-We [GROUP NUMBER (GROUP 2), FULL NAMES AND BACKGROUNDS] implement a GPT-2-style language model from scratch, pretrain it on the BabyLM Strict-Small dataset (10M words), and evaluate it using training/validation loss and the BLiMP benchmark.
+| Member | Academic background |
+| --- | --- |
+| Christian Stausholm Nielsen | [Add background] |
+| Jianing Liu | [Add background] |
+| Carl-Emil Krarup Jensen | Mathematics-Economics |
 
+We implement a GPT-2-style language model from scratch, pretrain it on the BabyLM Strict-Small dataset (10M words), and evaluate it using training/validation loss and the BLiMP benchmark.
 
 
 ## Repository Structure
