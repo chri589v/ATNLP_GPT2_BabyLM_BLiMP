@@ -1,18 +1,19 @@
-# Advanced Topics in Natural Language Processing
+# Advanced Topics in Natural Language Processing (2026/27)
 
-# _Assignment 2: Group Reimplementation Project_
+## _Assignment 2: Group Reimplementation Project_
+
+### Building an autoregressive language model in the GPT-style, pretrained on the BabyLM-Strict-Small dataset, and evaluated on the BLiMP benchmark.
 
 ## Group 2
 
-- Carl-Emil Krarup Jensen, Mathematics-Economics (UCPH)
-- Jianing Liu, IT and Cognition (UCPH)
-- Christian Stausholm Nielsen, Social Data Science (UCPH)
-
-[INTRODUCTION]
+| Carl-Emil Krarup Jensen | Mathematics-Economics (UCPH) |
+| Jianing Liu | IT and Cognition (UCPH) |
+| Christian Stausholm Nielsen | Social Data Science (UCPH) |
 
 # ATNLP Reproduction Project: GPT-2 on BabyLM
 
 Group project for *Advanced Topics in Natural Language Processing (2026/27)*.
+
 ## Group 2
 
 | Member | Academic background |
