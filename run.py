@@ -1,6 +1,6 @@
 """Run Part 3: training losses and BLiMP results after epochs 1 and 10.
 
-Edit configs/settings.py, then run: python run.py
+Edit settings, then run: python run.py
 The main function below shows the shared settings used for the pipeline.
 """
 

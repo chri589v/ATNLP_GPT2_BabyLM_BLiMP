@@ -12,12 +12,11 @@ import torch
 import torch.nn.functional as F
 
 from task1.transformer import GPT2
-from configs.settings import IGNORE_INDEX, PROJECT_ROOT, TOKENIZER_DIR, SMOKE_TEST, DEVICE
-from configs.settings import get_config, get_run_dir, model_settings
+from task3.experiment1.settings import IGNORE_INDEX, PROJECT_ROOT, TOKENIZER_DIR, SMOKE_TEST, DEVICE
+from task3.experiment1.settings import get_config, get_run_dir, model_settings
 from task3.experiment1.data import prepare_data
 from task3.experiment1.utils import append_csv, write_json, save_checkpoint, load_checkpoint
 from task3.experiment1.utils import choose_device, capture_rng, restore_rng, sha256_file, check_arguments
-
 
 def token_nll(logits, targets):
     """Return summed negative log likelihood and the number of real targets.
