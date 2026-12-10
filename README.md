@@ -91,7 +91,7 @@ BLiMP evaluation:
 
 ## Run the full pipeline
 
-Run these commands from the repository’s root directory (macOS/Linux):
+Run these commands from the repository’s root directory:
 
 ```bash
 python3 -m venv .venv                       # Create a virtual environment
