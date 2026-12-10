@@ -6,6 +6,8 @@ Group project for *Advanced Topics in Natural Language Processing (2026/27)*.
 
 We [GROUP NUMBER (GROUP 2), FULL NAMES AND BACKGROUNDS] implement a GPT-2-style language model from scratch, pretrain it on the BabyLM Strict-Small dataset (10M words), and evaluate it using training/validation loss and the BLiMP benchmark.
 
+
+
 ## Repository Structure
 
 ```text
@@ -27,6 +29,9 @@ WE NEED TO LINK TO THE RESULTS
 ```bash
 pip install -r requirements.txt
 ```
+
+[IT MUST BE CLEAR HAVE TO RUN THE CODE!]
+[DESCRIBE HOW THE CODE IS STRUCTURED IS SECONDARY]
 
 ## Task 1: Transformer
 
@@ -64,6 +69,8 @@ Training and validation of the GPT-2 model:
 
 [COMPARE WITH DESMOND'S]
 
+[THEY ARE SIMILAR]
+
 ### Experiment 2
 
 BLiMP evaluation:
@@ -74,6 +81,9 @@ BLiMP evaluation:
 [BLIMP IMG RESULTS]
 
 [COMPARE WITH DESMOND'S]
+
+[THEY ARE SIMILAR, DIFFERENCES ARE DUE TO HOW THE DATA WAS SHUFFLED, BUT ALSO THE NEW-LINE CONDITION]
+
 
 ## [TO RUN EVERYTHING AT ONCE]
 
