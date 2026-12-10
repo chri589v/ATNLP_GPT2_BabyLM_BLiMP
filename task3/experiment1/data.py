@@ -1,4 +1,4 @@
-"""Uses Part 2 data functions, with a saved token-stream cache."""
+"""Reuse functions from task2/data_loader.py and cache the token stream."""
 
 import hashlib
 from pathlib import Path
@@ -47,7 +47,7 @@ def smoke_stream(tokenizer):
 
 
 def load_token_stream(tokenizer, cache_dir):
-    """Reuse saved BabyLM IDs, or call the group's encoder once."""
+    """Load cached BabyLM token IDs, or create them using task2.data_loader.get_token_stream."""
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     hashes = tokenizer_hashes()
@@ -103,7 +103,7 @@ def prepare_data(config, cache_dir=None):
         generator=torch.Generator().manual_seed(config["seed"]), collate_fn=collate,
     )
 
-    # Keep the existing metadata fields so old checkpoints can continue exactly.
+    # Record data and tokenizer metadata for checkpoint compatibility checks.
     info = {
         "source": source, "tokenizer_sha256": tokenizer_hashes(),
         "token_stream_sha256": hashlib.sha256(ids.numpy().tobytes()).hexdigest(),
