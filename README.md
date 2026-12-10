@@ -2,15 +2,15 @@
 
 ## Assignment 2: Group Reimplementation Project
 
-Building an autoregressive language model in the GPT-style, pretrained on the BabyLM-Strict-Small dataset, and evaluated using training/validtion loss, as well as on the BLiMP benchmark.
+Building an autoregressive language model in the GPT-style. The model is pretrained on the BabyLM-Strict-Small dataset and evaluated using training/validation loss - as well as on the BLiMP benchmark.
 
 ## Group 2
 
-| Member | Background |
+| Member | Academic background |
 | --- | --- |
 | Carl-Emil Krarup Jensen | Mathematics-Economics (UCPH) |
-| Jianing Liu | IT and Cognition (UCPH) |
 | Christian Stausholm Nielsen | Social Data Science (UCPH) |
+| Jianing Liu | IT and Cognition (UCPH) |
 
 ## Repository Structure
 
@@ -34,9 +34,6 @@ WE NEED TO LINK TO THE RESULTS
 pip install -r requirements.txt
 ```
 
-[IT MUST BE CLEAR HAVE TO RUN THE CODE!]
-[DESCRIBE HOW THE CODE IS STRUCTURED IS SECONDARY]
-
 ## Task 1: Transformer
 
 `task1/transformer.py` contains our GPT-2-style Transformer implementation, including:
@@ -47,20 +44,26 @@ pip install -r requirements.txt
 - Learned token and positional embeddings
 - Weight tying between embeddings and output layer
 
+[PRHASE IT HOW YOU WANT, JIANING]
+
 ## Task 2: Tokenizer and Data Loading
 
-`task2/train_tokenizer.py` trains a byte-level BPE tokenizer with a vocabulary size of 8000 on the BabyLM Strict-Small dataset.
+`task2/train_tokenizer.py` trains a byte-level BPE (Byte-Pair Encoding) tokenizer with a vocabulary size of 8000 on the BabyLM Strict-Small dataset (10M English words).
 
 The trained tokenizer files:
 
 - `babylm_bpe-vocab.json`
 - `babylm_bpe-merges.txt`
 
-are included in the repository and should be used for all experiments.
+are **included in the repository** and **must be used for all experiments** for reproducibility.
 
 `task2/data_loader.py` prepares the BabyLM data stream, creates input/target chunks, and returns PyTorch DataLoaders for training and validation.
 
+[PHRASE IT HOW YOU WANT, CHRISTIAN]
+
 ## Task 3: Experiments
+
+[PHRASE IT HOW YOU WANT, CARL-EMIL]
 
 ### Experiment 1
 
@@ -88,8 +91,7 @@ BLiMP evaluation:
 
 [THEY ARE SIMILAR, DIFFERENCES ARE DUE TO HOW THE DATA WAS SHUFFLED, BUT ALSO THE NEW-LINE CONDITION]
 
-
-## Run the full pipeline
+## How to Run the Code
 
 Run these commands from the repository’s root directory:
 
@@ -100,9 +102,42 @@ python -m pip install -r requirements.txt   # Install dependencies
 python run.py                              # Train, evaluate and generate plots
 ```
 
-The pipeline downloads the required datasets and evaluates the model after epochs 1 and 10. Settings are defined in `task3/experiment1/settings.py`; results are saved in `outputs/baseline/`.
+The pipeline downloads the required datasets and evaluates the model after epochs 1 and 10. Settings are defined in `task3/experiment1/settings.py`.
+
+Generated files are stored automically in:
+
+```text
+data/
+└── blimp/
+
+outputs/
+├── baseline/
+│   ├── checkpoints/
+│   ├── figures/
+│   ├── train_steps.csv
+│   ├── validation.csv
+│   └── epochs.csv
+```
 
 ## Notes
 
-- The tokenizer files in `task2/` must remain unchanged to reproduce the reported results.
-- The notebooks in `workbooks/` contain development work and sanity checks and are not required to run the final experiments.
+A full run may take several hours to run depending on computational power. However, one can test that the code functions by opening:
+
+```text
+task3/experiment1/settings.py
+```
+
+and setting:
+
+```python
+SMOKE_TEST = True
+```
+
+before:
+```bash
+python run.py
+```
+
+This should only take a few minutes.
+
+Also, the `.ipynb` files in `workbooks/` contain development work and sanity checks. They merely offer insights and are not required to run the experiments.
