@@ -13,7 +13,7 @@ def check_arguments():
     """Reject old CLI flags, which could otherwise be silently ignored.
     """
     if len(sys.argv) > 1:
-        raise SystemExit("Run this script without arguments. Edit configs/settings.py for settings.")
+        raise SystemExit("Run this script without arguments. Edit settings.")
 
 
 def sha256_file(path):

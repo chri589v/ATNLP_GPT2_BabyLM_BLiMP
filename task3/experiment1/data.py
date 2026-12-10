@@ -7,10 +7,9 @@ import torch
 from tokenizers import ByteLevelBPETokenizer
 from torch.utils.data import DataLoader, TensorDataset, random_split
 
-from part2 import data_loader as original
-from configs.settings import CACHE_DIR, TOKENIZER_DIR
-from part3.utils import sha256_file
-
+from task2 import data_loader as original
+from task3.experiment1.settings import CACHE_DIR, TOKENIZER_DIR
+from task3.experiment1.utils import sha256_file
 
 def tokenizer_hashes(directory=TOKENIZER_DIR):
     """Identify the two tokenizer files so training and scoring use the same IDs."""

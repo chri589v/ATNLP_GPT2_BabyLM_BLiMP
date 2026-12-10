@@ -1,5 +1,5 @@
 """Experiment 1: train GPT2 and measure next-token loss.
-Run it without arguments; settings are in configs/settings.py.
+Run it without arguments.
 """
 
 import csv
