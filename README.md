@@ -89,11 +89,18 @@ BLiMP evaluation:
 [THEY ARE SIMILAR, DIFFERENCES ARE DUE TO HOW THE DATA WAS SHUFFLED, BUT ALSO THE NEW-LINE CONDITION]
 
 
-## [TO RUN EVERYTHING AT ONCE]
+## Run the full pipeline
+
+Run these commands from the repository’s root directory (macOS/Linux):
 
 ```bash
-python run.py
+python3 -m venv .venv                       # Create a virtual environment
+source .venv/bin/activate                   # Activate the environment
+python -m pip install -r requirements.txt   # Install dependencies
+python run.py                              # Train, evaluate and generate plots
 ```
+
+The pipeline downloads the required datasets and evaluates the model after epochs 1 and 10. Settings are defined in `task3/experiment1/settings.py`; results are saved in `outputs/baseline/`.
 
 ## Notes
 
