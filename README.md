@@ -1,8 +1,10 @@
+[INTRODUCTION]
+
 # ATNLP Reproduction Project: GPT-2 on BabyLM
 
 Group project for *Advanced Topics in Natural Language Processing (2026/27)*.
 
-We implement a GPT-2-style language model from scratch, pretrain it on the BabyLM Strict-Small dataset (10M words), and evaluate it using training/validation loss and the BLiMP benchmark.
+We [GROUP NUMBER (GROUP 2), FULL NAMES AND BACKGROUNDS] implement a GPT-2-style language model from scratch, pretrain it on the BabyLM Strict-Small dataset (10M words), and evaluate it using training/validation loss and the BLiMP benchmark.
 
 ## Repository Structure
 
@@ -10,28 +12,9 @@ We implement a GPT-2-style language model from scratch, pretrain it on the BabyL
 task1/
 ├── transformer.py
 
-task2/
-├── train_tokenizer.py
-├── data_loader.py
-├── babylm_bpe-vocab.json
-└── babylm_bpe-merges.txt
+FINISH THIS PART AFTER JIANING HAS RUN THE CODE
+WE NEED TO LINK TO THE RESULTS
 
-task3/
-├── experiment1/
-│   ├── train.py
-│   ├── run.py
-│   ├── data.py
-│   ├── settings.py
-│   ├── utils.py
-│   └── plot_results.py
-│
-└── experiment2/
-    ├── download_blimp.py
-    └── evaluate_blimp.py
-
-workbooks/
-├── chris.ipynb
-└── jianing.ipynb
 ```
 
 ## Requirements
@@ -40,8 +23,6 @@ workbooks/
 - PyTorch
 - Hugging Face `datasets`
 - Hugging Face `tokenizers`
-
-Install dependencies with:
 
 ```bash
 pip install -r requirements.txt
@@ -70,20 +51,6 @@ are included in the repository and should be used for all experiments.
 
 `task2/data_loader.py` prepares the BabyLM data stream, creates input/target chunks, and returns PyTorch DataLoaders for training and validation.
 
-### Quick Check
-
-From the repository root:
-
-```bash
-python task2/data_loader.py
-```
-
-This verifies that:
-
-- Batch shapes are correct
-- Targets are shifted versions of the inputs
-- Token IDs fit within the vocabulary
-
 ## Task 3: Experiments
 
 ### Experiment 1
@@ -91,8 +58,11 @@ This verifies that:
 Training and validation of the GPT-2 model:
 
 - `train.py` – model training and checkpointing
-- `run.py` – pipeline entry point
 - `plot_results.py` – loss visualizations
+
+[IMG OF LOSS AND VALIDATION]
+
+[COMPARE WITH DESMOND'S]
 
 ### Experiment 2
 
@@ -101,8 +71,17 @@ BLiMP evaluation:
 - `download_blimp.py` – downloads the BLiMP benchmark
 - `evaluate_blimp.py` – evaluates trained checkpoints on BLiMP
 
+[BLIMP IMG RESULTS]
+
+[COMPARE WITH DESMOND'S]
+
+## [TO RUN EVERYTHING AT ONCE]
+
+```bash
+python run.py
+```
+
 ## Notes
 
-- Run all scripts from the repository root.
 - The tokenizer files in `task2/` must remain unchanged to reproduce the reported results.
 - The notebooks in `workbooks/` contain development work and sanity checks and are not required to run the final experiments.
