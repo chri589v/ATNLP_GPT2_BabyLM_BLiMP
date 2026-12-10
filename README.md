@@ -1,3 +1,13 @@
+# Advanced Topics in Natural Language Processing
+
+# _Assignment 2: Group Reimplementation Project_
+
+## Group 2
+
+- Carl-Emil Krarup Jensen, Mathematics-Economics (UCPH)
+- Jianing Liu, IT and Cognition (UCPH)
+- Christian Stausholm Nielsen, Social Data Science (UCPH)
+
 [INTRODUCTION]
 
 # ATNLP Reproduction Project: GPT-2 on BabyLM
