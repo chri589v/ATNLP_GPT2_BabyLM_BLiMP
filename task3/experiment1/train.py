@@ -1,5 +1,7 @@
 """Experiment 1: train GPT2 and measure next-token loss.
-Run it without arguments.
+
+Run from the repository root:
+python -m task3.experiment1.train
 """
 
 import csv
@@ -133,10 +135,9 @@ def train_one_epoch(model, optimizer, train_loader, val_loader, device,
 
 
 def run_training(config, run_dir, device_name="auto"):
-    """Train up to config['epochs'], or continue from the last completed epoch.
+    """Train up to config['epochs'], resuming from the last completed epoch.
 
-    Existing milestone checkpoints are reused. Older checkpoints from the
-    previous implementation remain readable, including your real epoch-one run.
+    Reuse an existing target checkpoint when its training settings match.
     """
     run_dir = Path(run_dir)
     target = run_dir / "checkpoints" / f"epoch_{config['epochs']:02d}.pt"
