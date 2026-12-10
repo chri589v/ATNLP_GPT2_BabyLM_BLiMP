@@ -1,5 +1,6 @@
 import math  # for rounding up
 import torch
+from pathlib import Path
 from datasets import load_dataset
 from tokenizers import ByteLevelBPETokenizer
 from torch.utils.data import TensorDataset, random_split, DataLoader
@@ -12,6 +13,7 @@ SEED = 42
 VAL_FRACTION = 0.05
 IGNORE = -100 # skip targets with this value
 TOKENIZER_PREFIX = "babylm_bpe"
+BASE_DIR = Path(__file__).resolve().parent
 
 
 def load_texts():
@@ -19,10 +21,10 @@ def load_texts():
     return ds["train"]["text"]
 
 
-def get_tokenizer(prefix=TOKENIZER_PREFIX):  # build tokenizer from saved files
+def get_tokenizer(prefix=TOKENIZER_PREFIX):
     return ByteLevelBPETokenizer(
-        prefix + "-vocab.json",
-        prefix + "-merges.txt",
+        str(BASE_DIR / f"{prefix}-vocab.json"),
+        str(BASE_DIR / f"{prefix}-merges.txt"),
     )
 
 
@@ -100,6 +102,7 @@ def get_dataloaders(prefix=TOKENIZER_PREFIX, block=BLOCK, separator="eos"):
         full_ds, [n_train, n_val],
         generator=torch.Generator().manual_seed(SEED),
     )
+
 
     collate_fn = make_collate_fn(pad_id)
     train_dl = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True, collate_fn=collate_fn)

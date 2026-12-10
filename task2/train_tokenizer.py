@@ -1,10 +1,12 @@
 from datasets import load_dataset
 from tokenizers import ByteLevelBPETokenizer
+from pathlib import Path
 
 # laid out in the assignment
 VOCAB_SIZE = 8000
 # connects to data_loader.py
 TOKENIZER_PREFIX = "babylm_bpe"
+BASE_DIR = Path(__file__).resolve().parent
 
 ds = load_dataset("BabyLM-community/BabyLM-2026-Strict-Small")
 texts = ds["train"]["text"]
@@ -17,7 +19,7 @@ tokenizer.train_from_iterator(
     special_tokens=["<pad>", "<|endoftext|>"],
 )
 
-# writes to current folder
-tokenizer.save_model(".", TOKENIZER_PREFIX)
+# save tokenizer files in the task2 folder
+tokenizer.save_model(str(BASE_DIR), TOKENIZER_PREFIX)
 
 print(f"Saved tokenizer with vocab size {tokenizer.get_vocab_size()}")
