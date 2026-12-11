@@ -91,8 +91,6 @@ are **included in the repository** and **must be used for all experiments** for 
 
 ## Task 3: Experiments
 
-[PHRASE IT HOW YOU WANT, CARL-EMIL]
-
 All results below come from one full run of `python run.py` with the assignment's hyperparameters (Adam, learning rate 3e-4, batch size 32, gradient clipping 1.0, seed 42, 5% validation split). The run used an Apple M4 Pro (MPS) and took about 10 minutes per epoch, or **1 h 42 min** for all 10 epochs.
 
 ### Experiment 1
