@@ -74,18 +74,22 @@ pip install -r requirements.txt
 
 With the assignment's hyperparameters (vocabulary 8,000, embedding size 512, 4 layers, 8 heads, context length 256, dropout 0.1) the model has **16,837,632 parameters**. Before training on BabyLM, we checked the model with the notebook's tests: the output shape is correct, changing a future token never changes the predictions at earlier positions, and the model learns the synthetic copy task.
 
-## Task 2: Tokenizer and Data Loading
+## Task 2
 
-`task2/train_tokenizer.py` trains a byte-level BPE (Byte-Pair Encoding) tokenizer with a vocabulary size of 8000 on the BabyLM Strict-Small dataset (10M English words). It uses two special tokens (<pad> and <|endoftext|>) and byte pairs must occur two times or more before they can be merged.
+### Tokenizer
+
+`task2/train_tokenizer.py` trains a byte-level BPE (Byte-Pair Encoding) tokenizer with a vocabulary size of 8000 on the BabyLM Strict-Small dataset (10M English words). It uses two special tokens (`<pad>` and `<|endoftext|>`) and byte pairs must occur at least twice before they can be merged.
 
 The trained tokenizer files:
 
 - `babylm_bpe-vocab.json`
 - `babylm_bpe-merges.txt`
 
-are **included in the repository** (`task2/`) and **must be used for all experiments** for reproducibility.
+are **included in the repository** (`task2/`) and **must be used in all experiments** for reproducibility.
 
-`task2/data_loader.py` is mainly comprised of functions. It loads the texts from the BabyLM-Strict-Small dataset and fetches the tokenizer. Then, it gets the token stream. In this step, the separator must be either 1) 'eos' or 2) 'newline'. The 'newline' separator inserts a new token between consecutive texts instead of an <|endoftext|> token. Then, it makes "chunks" using `ids`, `block_size` and `pad_id` as inputs. This function returns `x_all` (input token sequences) and `y_all` (corresponding next token targets that are shifted by one position). A chunk can at max be 256 tokens long. If the last chunk is less than 256, it will be padded using the <pad> token. Importantly, padded targets are ignored when calculating loss. Then the `make_collate` function stacks input and target sequences into batches and builds a padding mask. Without the padding masks, it would be hard to distinguish between real and fake tokens. The data loader uses 5% of the chunks for validation and the rest for training, with 42 as a seed (reproducibility). Lastly, it creates data loaders with a batch size of 32, that is, the model processes 32 chunks in one training step.
+### Data loader
+
+`task2/data_loader.py` is mainly comprised of functions. It loads the texts from the BabyLM-Strict-Small dataset and fetches the tokenizer. Then, it gets the token stream. In this step, the separator must be either 1) 'eos' or 2) 'newline'. The "newline" separator inserts an encoded newline (\n) between consecutive texts instead of an <|endoftext|> token. Then, it makes "chunks" using `ids`, `block_size` and `pad_id` as inputs. This function returns `x_all` (input token sequences) and `y_all` (corresponding next token targets that are shifted by one position). A chunk is made up of 256 token positions. If the last chunk is less than 256, it will be padded using the `<pad>` token. Importantly, padded targets are ignored when calculating loss. Then the `make_collate_fn` function stacks input and target sequences into batches and builds a padding mask. The mask is used to distinguish real tokens from padding tokens. The data loader uses 5% of the chunks for validation and the rest for training, with 42 as a seed (reproducibility). Lastly, it creates data loaders with a batch size of 32, that is, the model processes up to 32 chunks per training step.
 
 ## Task 3: Experiments
 
