@@ -42,7 +42,9 @@ from task3.experiment1.utils import (
 
 from task3.experiment2.download_blimp import download
 
-# These settings are used when running this file directly.
+# Settings for standalone evaluation:
+# python -m task3.experiment2.evaluate_blimp
+# run.py supplies the checkpoint and sample size separately.
 EPOCH_TO_EVALUATE = 1
 PAIRS_PER_SUBTASK = None        # None = all 67000 pairs; 16 = a quick diagnostic.
 
@@ -122,7 +124,7 @@ def read_pairs(data_dir, pairs_per_subtask=None):
     """Load the official JSONL files, optionally selecting a diagnostic sample."""
     files = sorted(Path(data_dir).glob("*.jsonl"))
     if not files:
-        raise FileNotFoundError("No BLiMP JSONL files found. Run download_blimp.py first.")
+        raise FileNotFoundError("No BLiMP JSONL files found. Run python -m task3.experiment2.download_blimp first.")
     pairs = []
     for path in files:
         with path.open(encoding="utf-8") as stream:

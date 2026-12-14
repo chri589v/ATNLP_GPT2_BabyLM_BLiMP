@@ -1,0 +1,18 @@
+{
+  "source": "BabyLM-community/BabyLM-2026-Strict-Small",
+  "tokenizer_sha256": {
+    "vocab.json": "9cf0704a7cc37e027b758f4e9265bc18d634b1ba822b02b91ad8b42a59a47827",
+    "merges.txt": "5fdf9b1b6a58b55f6b65602ff24575f048f70e207669e1df4c891f67f46e24b1"
+  },
+  "token_stream_sha256": "b70ac9f9c45db089bb3a206795e1efa20c3d0ad6da2f8eca60d6bdcf56d8a15a",
+  "stream_tokens": 17277036,
+  "supervised_tokens": 17277035,
+  "chunks": 67489,
+  "train_chunks": 64115,
+  "validation_chunks": 3374,
+  "split_unit": "random chunks after tokenizer fitting",
+  "seed": 42,
+  "max_len": 256,
+  "val_fraction": 0.05,
+  "eos_convention": "EOS appended after every original dataset record"
+}

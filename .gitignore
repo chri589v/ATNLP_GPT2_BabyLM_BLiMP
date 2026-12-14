@@ -19,3 +19,7 @@ venv/
 # Mac/Windows
 .DS_Store
 Thumbs.db
+# Local files
+data/
+results_for_readme.zip
+run_log.txt

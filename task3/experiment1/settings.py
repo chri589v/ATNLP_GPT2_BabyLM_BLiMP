@@ -1,4 +1,4 @@
-"""Settings shared by the Part 3 scripts.
+"""Settings shared by the task3 scripts.
 Change the settings here, then run python run.py from the repository root.
 """
 

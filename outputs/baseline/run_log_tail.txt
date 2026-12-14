@@ -1,0 +1,60 @@
+Epoch 10, step 19550: training loss 2.8916
+Epoch 10, step 19600: training loss 2.8103
+Step 19600: validation loss 2.8679
+Epoch 10, step 19650: training loss 2.8320
+Epoch 10, step 19700: training loss 2.6853
+Epoch 10, step 19750: training loss 2.7595
+Epoch 10, step 19800: training loss 2.6930
+Step 19800: validation loss 2.8681
+Epoch 10, step 19850: training loss 2.7737
+Epoch 10, step 19900: training loss 2.7084
+Epoch 10, step 19950: training loss 2.8121
+Epoch 10, step 20000: training loss 2.7370
+Step 20000: validation loss 2.8658
+Step 20040: validation loss 2.8665
+Epoch 10 saved: train 2.8038, validation 2.8665
+Scored 16/67000 pairs
+Scored 1616/67000 pairs
+Scored 3216/67000 pairs
+Scored 4816/67000 pairs
+Scored 6416/67000 pairs
+Scored 8016/67000 pairs
+Scored 9616/67000 pairs
+Scored 11216/67000 pairs
+Scored 12816/67000 pairs
+Scored 14416/67000 pairs
+Scored 16016/67000 pairs
+Scored 17616/67000 pairs
+Scored 19216/67000 pairs
+Scored 20816/67000 pairs
+Scored 22416/67000 pairs
+Scored 24016/67000 pairs
+Scored 25616/67000 pairs
+Scored 27216/67000 pairs
+Scored 28816/67000 pairs
+Scored 30416/67000 pairs
+Scored 32016/67000 pairs
+Scored 33616/67000 pairs
+Scored 35216/67000 pairs
+Scored 36816/67000 pairs
+Scored 38416/67000 pairs
+Scored 40016/67000 pairs
+Scored 41616/67000 pairs
+Scored 43216/67000 pairs
+Scored 44816/67000 pairs
+Scored 46416/67000 pairs
+Scored 48016/67000 pairs
+Scored 49616/67000 pairs
+Scored 51216/67000 pairs
+Scored 52816/67000 pairs
+Scored 54416/67000 pairs
+Scored 56016/67000 pairs
+Scored 57616/67000 pairs
+Scored 59216/67000 pairs
+Scored 60816/67000 pairs
+Scored 62416/67000 pairs
+Scored 64016/67000 pairs
+Scored 65616/67000 pairs
+Epoch 10: accuracy 64.75%; pairs 67000; full benchmark True
+
+Finished. Figures are in /Users/liujianing/Desktop/ATNLP_GPT2_BabyLM_BLiMP/outputs/baseline/figures

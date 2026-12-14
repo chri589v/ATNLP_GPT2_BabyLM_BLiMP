@@ -10,8 +10,7 @@ import torch
 
 
 def check_arguments():
-    """Reject old CLI flags, which could otherwise be silently ignored.
-    """
+    """Reject command-line arguments; configuration is defined in settings.py."""
     if len(sys.argv) > 1:
         raise SystemExit("Run this script without arguments. Edit settings.")
 
